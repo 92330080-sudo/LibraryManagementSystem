@@ -247,9 +247,24 @@
             }
         }
 
-        // ===== Empty for now - will be filled in the next step =====
+        // ===== Delete a book =====
         private void btn_delete_Click(object sender, EventArgs e)
         {
+            if (lb_books.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a book from the list first");
+                return;
+            }
+
+            Book book = (Book)lb_books.SelectedItem;
+            DialogResult answer = MessageBox.Show("Are you sure you want to delete \"" + book.Title + "\"?",
+                                                  "Delete Book", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (answer == DialogResult.Yes)
+            {
+                LibraryData.Books.Remove(book);
+                ShowBooks(LibraryData.Books);
+                MessageBox.Show("Book deleted successfully");
+            }
         }
     }
 }
