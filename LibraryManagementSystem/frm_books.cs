@@ -42,15 +42,57 @@
             lbl_count.Text = "Books: " + lb_books.Items.Count;
         }
 
-        // ===== Empty for now - will be filled in the next steps =====
+        // ===== Search using LINQ =====
         private void btn_search_Click(object sender, EventArgs e)
         {
+            string key = txt_search.Text.Trim().ToLower();
+            if (key == "")
+            {
+                MessageBox.Show("Please enter a word to search for");
+                txt_search.Focus();
+                return;
+            }
+
+            IEnumerable<Book> result;
+            if (cb_searchBy.Text == "Title")
+            {
+                result = from b in LibraryData.Books
+                         where b.Title.ToLower().Contains(key)
+                         select b;
+            }
+            else if (cb_searchBy.Text == "Author")
+            {
+                result = from b in LibraryData.Books
+                         where b.Author.Name.ToLower().Contains(key)
+                         select b;
+            }
+            else if (cb_searchBy.Text == "Category")
+            {
+                result = from b in LibraryData.Books
+                         where b.Category.Name.ToLower().Contains(key)
+                         select b;
+            }
+            else
+            {
+                result = from b in LibraryData.Books
+                         where b.ISBN.Contains(key)
+                         select b;
+            }
+
+            ShowBooks(result);
+            if (lb_books.Items.Count == 0)
+            {
+                MessageBox.Show("No books found");
+            }
         }
 
         private void btn_showAll_Click(object sender, EventArgs e)
         {
+            txt_search.Text = "";
+            ShowBooks(LibraryData.Books);
         }
 
+        // ===== Empty for now - will be filled in the next steps =====
         private void txt_isbn_KeyPress(object sender, KeyPressEventArgs e)
         {
         }
