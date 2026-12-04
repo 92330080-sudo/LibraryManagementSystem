@@ -33,7 +33,13 @@ namespace LibraryManagementSystem
             }
 
             txt_password.Text = "";
-            MessageBox.Show("Welcome " + user.FullName);   // temporary - changed later
+
+            // open the main form
+            this.Hide();
+            frm_main main = new frm_main(user);
+            main.ShowDialog();      // waits here until the main form is closed (Logout)
+            this.Show();
+            txt_username.Focus();
         }
 
         private void chk_showPassword_CheckedChanged(object sender, EventArgs e)
