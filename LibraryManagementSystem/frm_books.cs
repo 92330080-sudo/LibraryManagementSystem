@@ -1,0 +1,78 @@
+﻿namespace LibraryManagementSystem
+{
+    public partial class frm_books : Form
+    {
+        Book? selectedBook = null;
+
+        public frm_books()
+        {
+            InitializeComponent();
+        }
+
+        // ===== Fill the lists when the form opens =====
+        private void frm_books_Load(object sender, EventArgs e)
+        {
+            cb_searchBy.Items.Add("Title");
+            cb_searchBy.Items.Add("Author");
+            cb_searchBy.Items.Add("Category");
+            cb_searchBy.Items.Add("ISBN");
+            cb_searchBy.SelectedIndex = 0;
+
+            nud_year.Maximum = DateTime.Now.Year;
+
+            foreach (Author author in LibraryData.Authors)
+            {
+                cb_author.Items.Add(author);
+            }
+            foreach (Category category in LibraryData.Categories)
+            {
+                cb_category.Items.Add(category);
+            }
+
+            ShowBooks(LibraryData.Books);
+        }
+
+        private void ShowBooks(IEnumerable<Book> list)
+        {
+            lb_books.Items.Clear();
+            foreach (var book in list)
+            {
+                lb_books.Items.Add(book);
+            }
+            lbl_count.Text = "Books: " + lb_books.Items.Count;
+        }
+
+        // ===== Empty for now - will be filled in the next steps =====
+        private void btn_search_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btn_showAll_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void txt_isbn_KeyPress(object sender, KeyPressEventArgs e)
+        {
+        }
+
+        private void btn_add_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btn_clear_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btn_edit_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btn_update_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void btn_delete_Click(object sender, EventArgs e)
+        {
+        }
+    }
+}
