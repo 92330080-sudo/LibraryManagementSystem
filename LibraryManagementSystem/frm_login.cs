@@ -6,5 +6,39 @@ namespace LibraryManagementSystem
         {
             InitializeComponent();
         }
+
+        // ===== Login using LINQ =====
+        private void btn_login_Click(object sender, EventArgs e)
+        {
+            string username = txt_username.Text.Trim();
+            string password = txt_password.Text;
+
+            if (username == "" || password == "")
+            {
+                MessageBox.Show("Please enter username and password");
+                return;
+            }
+
+            var result = from u in LibraryData.Users
+                         where u.Username == username && u.Password == password
+                         select u;
+
+            User? user = result.FirstOrDefault();
+            if (user == null)
+            {
+                MessageBox.Show("Wrong username or password");
+                txt_password.Text = "";
+                txt_password.Focus();
+                return;
+            }
+
+            txt_password.Text = "";
+            MessageBox.Show("Welcome " + user.FullName);   // temporary - changed later
+        }
+
+        private void chk_showPassword_CheckedChanged(object sender, EventArgs e)
+        {
+            txt_password.UseSystemPasswordChar = !chk_showPassword.Checked;
+        }
     }
 }
