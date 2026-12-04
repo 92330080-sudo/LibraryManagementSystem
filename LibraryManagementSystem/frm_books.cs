@@ -187,15 +187,67 @@
             ClearFields();
         }
 
-        // ===== Empty for now - will be filled in the next steps =====
+        // ===== Edit / Update a book =====
         private void btn_edit_Click(object sender, EventArgs e)
         {
+            if (lb_books.SelectedIndex == -1)
+            {
+                MessageBox.Show("Please select a book from the list first");
+                return;
+            }
+
+            selectedBook = (Book)lb_books.SelectedItem;
+
+            txt_bookTitle.Text = selectedBook.Title;
+            txt_isbn.Text = selectedBook.ISBN;
+            cb_author.SelectedItem = selectedBook.Author;
+            cb_category.SelectedItem = selectedBook.Category;
+            nud_year.Value = selectedBook.PublishYear;
+            nud_quantity.Value = selectedBook.Quantity;
+
+            btn_add.Enabled = false;
+            btn_update.Enabled = true;
+            tc_books.SelectedTab = tp_manage;
         }
 
         private void btn_update_Click(object sender, EventArgs e)
         {
+            if (selectedBook == null)
+            {
+                MessageBox.Show("No book selected");
+                return;
+            }
+            if (!ValidateInputs())
+                return;
+
+            if (IsbnExists(txt_isbn.Text, selectedBook.BookID))
+            {
+                MessageBox.Show("Another book already has this ISBN");
+                txt_isbn.Focus();
+                return;
+            }
+
+            try
+            {
+                Book book = new Book(selectedBook.BookID, txt_bookTitle.Text.Trim(), txt_isbn.Text,
+                                     (Author)cb_author.SelectedItem, (Category)cb_category.SelectedItem,
+                                     (int)nud_year.Value, (int)nud_quantity.Value);
+
+                int index = LibraryData.Books.IndexOf(selectedBook);
+                LibraryData.Books[index] = book;
+
+                MessageBox.Show("Book updated successfully");
+                ClearFields();
+                ShowBooks(LibraryData.Books);
+                tc_books.SelectedTab = tp_list;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
+        // ===== Empty for now - will be filled in the next step =====
         private void btn_delete_Click(object sender, EventArgs e)
         {
         }
