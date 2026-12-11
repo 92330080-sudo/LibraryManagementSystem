@@ -12,31 +12,60 @@
 
         private void frm_main_Load(object sender, EventArgs e)
         {
-            lbl_welcome.Text = "Welcome, " + currentUser.FullName;
+            this.Text = "Library Management System - " + currentUser.FullName;
             ShowSummary();
+            OpenBooksForm();        // open the books form directly after login
         }
 
-        private void ShowSummary()
+        // public: so frm_books can call it after adding / editing / deleting
+        public void ShowSummary()
         {
             var copies = from b in LibraryData.Books
                          select b.Quantity;
 
-            lbl_totalBooks.Text = "Books: " + LibraryData.Books.Count;
-            lbl_totalCopies.Text = "Copies: " + copies.Sum();
-            lbl_totalAuthors.Text = "Authors: " + LibraryData.Authors.Count;
-            lbl_totalCategories.Text = "Categories: " + LibraryData.Categories.Count;
+            lbl_status.Text = "Logged in as: " + currentUser.FullName
+                            + "     |     Books: " + LibraryData.Books.Count
+                            + "     |     Copies: " + copies.Sum()
+                            + "     |     Authors: " + LibraryData.Authors.Count
+                            + "     |     Categories: " + LibraryData.Categories.Count;
         }
 
-        private void btn_manageBooks_Click(object sender, EventArgs e)
+        private void OpenBooksForm()
         {
+            // if the books form is already open, just bring it to the front
+            foreach (Form child in this.MdiChildren)
+            {
+                if (child is frm_books)
+                {
+                    child.Activate();
+                    return;
+                }
+            }
+
             frm_books books = new frm_books();
-            books.ShowDialog();
-            ShowSummary();      // the numbers may change after adding / deleting books
+            books.MdiParent = this;                         // open it INSIDE the main form
+            books.WindowState = FormWindowState.Maximized;
+            books.Show();
         }
 
-        private void btn_logout_Click(object sender, EventArgs e)
+        private void mnu_manageBooks_Click(object sender, EventArgs e)
         {
-            this.Close();       // goes back to the login form
+            OpenBooksForm();
+        }
+
+        private void mnu_logout_Click(object sender, EventArgs e)
+        {
+            DialogResult answer = MessageBox.Show("Do you want to logout?", "Logout",
+                                                  MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (answer == DialogResult.Yes)
+            {
+                this.Close();       // goes back to the login form
+            }
+        }
+
+        private void mnu_exit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();     // closes the whole program
         }
     }
 }
