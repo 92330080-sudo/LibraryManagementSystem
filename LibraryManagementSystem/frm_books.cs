@@ -105,21 +105,75 @@
             UpdateButtons();
         }
 
-        // ===== Empty for now - filled in the next commit =====
-        private void btn_add_Click(object sender, EventArgs e)
+        // ===== Tell the main form to update the numbers in the status bar =====
+        private void RefreshSummary()
         {
+            frm_main main = (frm_main)this.MdiParent;
+            main.ShowSummary();
         }
 
+        // ===== Add =====
+        private void btn_add_Click(object sender, EventArgs e)
+        {
+            frm_bookDetails details = new frm_bookDetails();        // empty form = add mode
+            if (details.ShowDialog() == DialogResult.OK)             // OK = the user saved
+            {
+                FilterBooks();
+                RefreshSummary();
+            }
+        }
+
+        // ===== Edit (button or double-click on a row) =====
         private void btn_edit_Click(object sender, EventArgs e)
         {
+            EditSelectedBook();
         }
 
         private void dgv_books_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex >= 0)        // -1 = the header row
+            {
+                EditSelectedBook();
+            }
         }
 
+        private void EditSelectedBook()
+        {
+            Book? book = GetSelectedBook();
+            if (book == null)
+            {
+                MessageBox.Show("Please select a book first", "No book selected",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            frm_bookDetails details = new frm_bookDetails(book);    // filled form = edit mode
+            if (details.ShowDialog() == DialogResult.OK)
+            {
+                FilterBooks();
+                RefreshSummary();
+            }
+        }
+
+        // ===== Delete =====
         private void btn_delete_Click(object sender, EventArgs e)
         {
+            Book? book = GetSelectedBook();
+            if (book == null)
+            {
+                MessageBox.Show("Please select a book first", "No book selected",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult answer = MessageBox.Show("Are you sure you want to delete \"" + book.Title + "\"?",
+                                                  "Delete Book", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (answer == DialogResult.Yes)
+            {
+                LibraryData.Books.Remove(book);
+                FilterBooks();
+                RefreshSummary();
+            }
         }
     }
-}
+}3
