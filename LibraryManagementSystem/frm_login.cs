@@ -7,7 +7,6 @@ namespace LibraryManagementSystem
             InitializeComponent();
         }
 
-        // ===== Login using LINQ =====
         private void btn_login_Click(object sender, EventArgs e)
         {
             string username = txt_username.Text.Trim();
@@ -15,10 +14,12 @@ namespace LibraryManagementSystem
 
             if (username == "" || password == "")
             {
-                MessageBox.Show("Please enter username and password");
+                MessageBox.Show("Please enter username and password", "Login",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            // LINQ: find the user with this username and password
             var result = from u in LibraryData.Users
                          where u.Username == username && u.Password == password
                          select u;
@@ -26,7 +27,8 @@ namespace LibraryManagementSystem
             User? user = result.FirstOrDefault();
             if (user == null)
             {
-                MessageBox.Show("Wrong username or password");
+                MessageBox.Show("Wrong username or password", "Login",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
                 txt_password.Text = "";
                 txt_password.Focus();
                 return;

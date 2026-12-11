@@ -92,6 +92,7 @@
             // 
             // frm_login
             // 
+            AcceptButton = btn_login;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(400, 240);
@@ -101,7 +102,10 @@
             Controls.Add(txt_password);
             Controls.Add(chk_showPassword);
             Controls.Add(btn_login);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "frm_login";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Login";
             ResumeLayout(false);
             PerformLayout();
