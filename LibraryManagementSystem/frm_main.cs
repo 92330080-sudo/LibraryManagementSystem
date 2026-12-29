@@ -18,16 +18,22 @@
         }
 
         // public: so frm_books can call it after adding / editing / deleting
+        // The numbers come from the database with ADO.NET (COUNT and SUM)
         public void ShowSummary()
         {
-            var copies = from b in LibraryData.Books
-                         select b.Quantity;
-
-            lbl_status.Text = "Logged in as: " + currentUser.FullName
-                            + "     |     Books: " + LibraryData.Books.Count
-                            + "     |     Copies: " + copies.Sum()
-                            + "     |     Authors: " + LibraryData.Authors.Count
-                            + "     |     Categories: " + LibraryData.Categories.Count;
+            try
+            {
+                lbl_status.Text = "Logged in as: " + currentUser.FullName
+                                + "     |     Books: " + AdoHelper.CountBooks()
+                                + "     |     Copies: " + AdoHelper.CountCopies()
+                                + "     |     Authors: " + AdoHelper.CountAuthors()
+                                + "     |     Categories: " + AdoHelper.CountCategories();
+            }
+            catch
+            {
+                lbl_status.Text = "Logged in as: " + currentUser.FullName
+                                + "     |     Cannot read the summary from the database";
+            }
         }
 
         private void OpenBooksForm()
