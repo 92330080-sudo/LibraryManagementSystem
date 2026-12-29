@@ -177,3 +177,27 @@ namespace LibraryManagementSystem
         }
     }
 }
+## Phase 2 - Database
+
+The application is now connected to a **SQL Server** database (`LibraryDB`) designed in SSMS.
+Script: `Database/LibraryDB.sql`
+
+### Tables
+- **Users**, **Authors**, **Categories**, **Books** (foreign keys to Authors and Categories), **ActivityLog**
+- Constraints: PRIMARY KEY, FOREIGN KEY, UNIQUE (ISBN, Username, names), CHECK (PublishYear, Quantity, ISBN length)
+
+### Data access
+- **Entity Framework Core** (`LibraryContext`, `BookRepository`): load books with authors and categories, add and edit books, ISBN check
+- **ADO.NET** (`AdoHelper`): login, delete, summary numbers and statistical reports
+
+### Transactions
+- Add / Edit (EF Core): the book and its ActivityLog row are saved together, or nothing is saved
+- Delete (ADO.NET `SqlTransaction`): the DELETE and the ActivityLog INSERT are saved together, or nothing is saved
+
+### How to run
+1. Install SQL Server Express and SSMS
+2. Open `Database/LibraryDB.sql` in SSMS and press Execute
+3. If your server name is not `localhost\SQLEXPRESS`, change it in `DbConfig.cs`
+4. Open `LibraryManagementSystem.slnx` in Visual Studio and press F5
+
+Test cases: see `TestCases.md`
