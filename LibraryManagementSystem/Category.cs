@@ -10,6 +10,12 @@
             ID = id;
             Name = name;
         }
+        // Entity Framework Core uses this empty constructor
+        // when it creates Category objects from the rows of the database
+        private Category()
+        {
+            Name = "";
+        }
 
         public override string? ToString()
         {

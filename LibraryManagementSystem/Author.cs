@@ -10,6 +10,12 @@
             ID = id;
             Name = name;
         }
+        // Entity Framework Core uses this empty constructor
+        // when it creates Author objects from the rows of the database
+        private Author()
+        {
+            Name = "";
+        }
 
         // The ComboBox shows the text returned by ToString()
         public override string? ToString()

@@ -2,6 +2,8 @@
 {
     public partial class frm_books : Form
     {
+        List<Book> books = new List<Book>();    // the books loaded from the database
+
         public frm_books()
         {
             InitializeComponent();
@@ -9,11 +11,28 @@
 
         private void frm_books_Load(object sender, EventArgs e)
         {
+            LoadBooks();
+
             cb_searchBy.Items.Add("Title");
             cb_searchBy.Items.Add("Author");
             cb_searchBy.Items.Add("Category");
             cb_searchBy.Items.Add("ISBN");
             cb_searchBy.SelectedIndex = 0;      // this also shows the books (SelectedIndexChanged)
+        }
+
+        // ===== Read all the books from the database (Entity Framework Core) =====
+        private void LoadBooks()
+        {
+            try
+            {
+                books = BookRepository.GetAllBooks();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Cannot load the books from the database:" + Environment.NewLine + ex.Message,
+                                "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                books = new List<Book>();
+            }
         }
 
         // ===== Show a list of books in the table =====
@@ -38,29 +57,29 @@
             IEnumerable<Book> result;
             if (key == "")
             {
-                result = LibraryData.Books;
+                result = books;
             }
             else if (cb_searchBy.Text == "Title")
             {
-                result = from b in LibraryData.Books
+                result = from b in books
                          where b.Title.ToLower().Contains(key)
                          select b;
             }
             else if (cb_searchBy.Text == "Author")
             {
-                result = from b in LibraryData.Books
+                result = from b in books
                          where b.Author.Name.ToLower().Contains(key)
                          select b;
             }
             else if (cb_searchBy.Text == "Category")
             {
-                result = from b in LibraryData.Books
+                result = from b in books
                          where b.Category.Name.ToLower().Contains(key)
                          select b;
             }
             else
             {
-                result = from b in LibraryData.Books
+                result = from b in books
                          where b.ISBN.Contains(key)
                          select b;
             }
@@ -112,14 +131,21 @@
             main.ShowSummary();
         }
 
+        // After any change: read the books again from the database and show them
+        private void ReloadAfterChange()
+        {
+            LoadBooks();
+            FilterBooks();
+            RefreshSummary();
+        }
+
         // ===== Add =====
         private void btn_add_Click(object sender, EventArgs e)
         {
             frm_bookDetails details = new frm_bookDetails();        // empty form = add mode
             if (details.ShowDialog() == DialogResult.OK)             // OK = the user saved
             {
-                FilterBooks();
-                RefreshSummary();
+                ReloadAfterChange();
             }
         }
 
@@ -150,12 +176,11 @@
             frm_bookDetails details = new frm_bookDetails(book);    // filled form = edit mode
             if (details.ShowDialog() == DialogResult.OK)
             {
-                FilterBooks();
-                RefreshSummary();
+                ReloadAfterChange();
             }
         }
 
-        // ===== Delete =====
+        // ===== Delete (ADO.NET with a transaction) =====
         private void btn_delete_Click(object sender, EventArgs e)
         {
             Book? book = GetSelectedBook();
@@ -170,9 +195,18 @@
                                                   "Delete Book", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
             if (answer == DialogResult.Yes)
             {
-                LibraryData.Books.Remove(book);
-                FilterBooks();
-                RefreshSummary();
+                try
+                {
+                    AdoHelper.DeleteBook(book.BookID, book.Title);
+                    ReloadAfterChange();
+                    MessageBox.Show("Book deleted successfully", "Done",
+                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Cannot delete the book:" + Environment.NewLine + ex.Message,
+                                    "Database error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }
