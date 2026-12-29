@@ -58,6 +58,24 @@
         {
             OpenBooksForm();
         }
+        // ===== Reports: open the statistics form INSIDE the main form =====
+        private void mnu_statistics_Click(object sender, EventArgs e)
+        {
+            // if the reports form is already open, refresh it and bring it to the front
+            foreach (Form child in this.MdiChildren)
+            {
+                if (child is frm_reports)
+                {
+                    child.Close();      // close the old one, so the new one shows fresh data
+                    break;
+                }
+            }
+
+            frm_reports reports = new frm_reports();
+            reports.MdiParent = this;
+            reports.WindowState = FormWindowState.Maximized;
+            reports.Show();
+        }
 
         private void mnu_logout_Click(object sender, EventArgs e)
         {

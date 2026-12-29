@@ -31,6 +31,8 @@
             mnu_main = new MenuStrip();
             mnu_books = new ToolStripMenuItem();
             mnu_manageBooks = new ToolStripMenuItem();
+            mnu_reports = new ToolStripMenuItem();
+            mnu_statistics = new ToolStripMenuItem();
             mnu_account = new ToolStripMenuItem();
             mnu_logout = new ToolStripMenuItem();
             mnu_exit = new ToolStripMenuItem();
@@ -43,7 +45,7 @@
             // mnu_main
             // 
             mnu_main.ImageScalingSize = new Size(20, 20);
-            mnu_main.Items.AddRange(new ToolStripItem[] { mnu_books, mnu_account });
+            mnu_main.Items.AddRange(new ToolStripItem[] { mnu_books, mnu_reports, mnu_account });
             mnu_main.Location = new Point(0, 0);
             mnu_main.Name = "mnu_main";
             mnu_main.Size = new Size(1000, 28);
@@ -63,6 +65,20 @@
             mnu_manageBooks.Size = new Size(200, 26);
             mnu_manageBooks.Text = "Manage Books";
             mnu_manageBooks.Click += mnu_manageBooks_Click;
+            // 
+            // mnu_reports
+            // 
+            mnu_reports.DropDownItems.AddRange(new ToolStripItem[] { mnu_statistics });
+            mnu_reports.Name = "mnu_reports";
+            mnu_reports.Size = new Size(74, 24);
+            mnu_reports.Text = "Reports";
+            // 
+            // mnu_statistics
+            // 
+            mnu_statistics.Name = "mnu_statistics";
+            mnu_statistics.Size = new Size(200, 26);
+            mnu_statistics.Text = "Statistics";
+            mnu_statistics.Click += mnu_statistics_Click;
             // 
             // mnu_account
             // 
@@ -127,6 +143,8 @@
         private MenuStrip mnu_main;
         private ToolStripMenuItem mnu_books;
         private ToolStripMenuItem mnu_manageBooks;
+        private ToolStripMenuItem mnu_reports;
+        private ToolStripMenuItem mnu_statistics;
         private ToolStripMenuItem mnu_account;
         private ToolStripMenuItem mnu_logout;
         private ToolStripMenuItem mnu_exit;
