@@ -15,5 +15,20 @@
         {
             return Name;
         }
+
+        // Two categories are the same if they have the same ID
+        public override bool Equals(object? obj)
+        {
+            if (obj is Category)
+            {
+                return ID == ((Category)obj).ID;
+            }
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return ID;
+        }
     }
 }

@@ -16,5 +16,21 @@
         {
             return Name;
         }
+
+        // Two authors are the same if they have the same ID
+        // (the ComboBox uses Equals to select the author of a book)
+        public override bool Equals(object? obj)
+        {
+            if (obj is Author)
+            {
+                return ID == ((Author)obj).ID;
+            }
+            return false;
+        }
+
+        public override int GetHashCode()
+        {
+            return ID;
+        }
     }
 }

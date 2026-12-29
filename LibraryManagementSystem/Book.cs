@@ -4,6 +4,12 @@
     {
         public int BookID { get; private set; }
         public string ISBN { get; set; }
+
+        // Foreign keys (columns in the Books table)
+        public int AuthorID { get; set; }
+        public int CategoryID { get; set; }
+
+        // Navigation properties (the related objects)
         public Author Author { get; set; }
         public Category Category { get; set; }
 
@@ -18,9 +24,18 @@
             Title = title;
             ISBN = isbn;
             Author = author;
+            AuthorID = author.ID;
             Category = category;
+            CategoryID = category.ID;
             PublishYear = publishYear;
             Quantity = quantity;
+        }
+
+        // Entity Framework Core uses this empty constructor
+        // when it creates Book objects from the rows of the database
+        private Book()
+        {
+            ISBN = "";
         }
 
         public string Title
@@ -67,7 +82,7 @@
 
         public override string? ToString()
         {
-            return $"{Title}   |   {Author.Name}   |   {Category.Name}   |   {PublishYear}   |   ISBN: {ISBN}   |   Qty: {Quantity}";
+            return Title;
         }
     }
 }
